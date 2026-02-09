@@ -9,6 +9,8 @@ const ProjectSchema = new mongoose.Schema(
     github: String,
     xProfile: String,
 
+    creatorName: String,
+
     // link preview
     previewTitle: String,
     previewDescription: String,

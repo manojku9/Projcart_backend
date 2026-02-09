@@ -1,9 +1,10 @@
 const Project = require("../models/Project");
+const User = require("../models/User");
 const ogs = require("open-graph-scraper");
 
 exports.createProject = async (req, res) => {
   try {
-    const { title, description, website, github, xProfile } = req.body;
+    const { title, description, website, github, xProfile, creatorName } = req.body;
 
     let previewTitle = "";
     let previewDescription = "";
@@ -18,12 +19,16 @@ exports.createProject = async (req, res) => {
       previewImage = result.ogImage?.url || "";
     }
 
+    const user = await User.findById(req.user.id).select("name");
+    const resolvedCreatorName = (creatorName || user?.name || "").trim();
+
     const project = await Project.create({
       title,
       description,
       website,
       github,
       xProfile,
+      creatorName: resolvedCreatorName,
 
       previewTitle,
       previewDescription,
